@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Impas</title>
+  <meta name="description" content="Impas: simulasi pembayaran tagihan, biaya kuliah, pulsa, dan paket data.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/komponen.css">
+  <link rel="stylesheet" href="css/halaman.css">
+  <link rel="stylesheet" href="css/cetak.css" media="print">
+</head>
+<body>
+  <!-- Kumpulan ikon SVG (dipanggil lewat <use href="#i-nama">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-struk" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol><symbol id="i-toga" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.500 2.500 8.500 2.500 12 0v-5.500M22 9v6"/></symbol><symbol id="i-hp" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></symbol><symbol id="i-riwayat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500M12 8v4.500l3 2"/></symbol><symbol id="i-petir" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol><symbol id="i-tetes" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.500 9.500a14 14 0 0 1 19 0M5.800 13a9 9 0 0 1 12.400 0M9 16.500a4.500 4.500 0 0 1 6 0M12 20h.01"/></symbol><symbol id="i-tiket" viewBox="0 0 24 24"><path d="M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v10"/></symbol><symbol id="i-orang" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.500 3.500-7 8-7s7.500 2.500 8 7"/></symbol><symbol id="i-tanya" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17h.01"/></symbol><symbol id="i-matahari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></symbol><symbol id="i-bulan" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-centang" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5 10-11"/></symbol><symbol id="i-silang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-salin" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol><symbol id="i-cetak" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></symbol><symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></symbol><symbol id="i-dompet" viewBox="0 0 24 24"><path d="M4 6h14v3M4 6v13h16V9H6a2 2 0 0 1-2-3zM16 14h.01"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></symbol><symbol id="i-toko" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></symbol><symbol id="i-awas" viewBox="0 0 24 24"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.500h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500h.01"/></symbol><symbol id="i-sinyal" viewBox="0 0 24 24"><path d="M4 16h3v4H4zM10.500 11h3v9h-3zM17 5h3v15h-3z"/></symbol><symbol id="i-simpan" viewBox="0 0 24 24"><path d="M6 3.500h12V21l-6-4.500L6 21z"/></symbol><symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-kiri" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></symbol></svg>
+
+  <a id="lewati" href="#isi">Langsung ke isi</a>
+
+  <div class="sisi">
+    <header class="bar">
+      <a class="merek" href="#beranda" aria-label="Impas, ke beranda"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Impas</span></a>
+      <div class="aksi">
+        <a href="#bantuan" data-nav="bantuan" aria-label="Bantuan"><svg class="ikon" aria-hidden="true"><use href="#i-tanya"></use></svg><span>Bantuan</span></a>
+        <button type="button" data-aksi="tema"></button>
+        <a href="#profil" data-nav="profil" aria-label="Profil"><span data-inisial></span><span>Profil</span></a>
+      </div>
+    </header>
+    <nav class="nav" aria-label="Menu utama"><ul>
+      <li><a href="#beranda" data-nav="beranda"><svg class="ikon" aria-hidden="true"><use href="#i-rumah"></use></svg><span>Beranda</span></a></li><li><a href="#tagihan" data-nav="tagihan"><svg class="ikon" aria-hidden="true"><use href="#i-struk"></use></svg><span>Tagihan</span></a></li><li><a href="#kuliah" data-nav="kuliah"><svg class="ikon" aria-hidden="true"><use href="#i-toga"></use></svg><span>Kuliah</span></a></li><li><a href="#pulsa" data-nav="pulsa"><svg class="ikon" aria-hidden="true"><use href="#i-hp"></use></svg><span>Pulsa</span></a></li><li><a href="#riwayat" data-nav="riwayat"><svg class="ikon" aria-hidden="true"><use href="#i-riwayat"></use></svg><span>Riwayat</span></a></li>
+    </ul></nav>
+  </div>
+
+  <main id="isi">
+    <noscript><p>Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.</p></noscript>
+
+    <!-- ============ 1. BERANDA ============ -->
+    <section id="beranda" aria-labelledby="salam">
+      <div class="beranda-atas">
+        <div class="kartu-saldo">
+          <h1 id="salam" tabindex="-1">Halo</h1>
+          <p>Saldo simulasi</p>
+          <p id="saldo-angka" class="saldo-angka"></p>
+          <div class="saldo-aksi">
+            <button type="button" data-aksi="isi-saldo"><svg class="ikon" aria-hidden="true"><use href="#i-dompet"></use></svg>Isi saldo</button>
+            <a href="#tagihan"><svg class="ikon" aria-hidden="true"><use href="#i-struk"></use></svg>Bayar</a>
+            <a href="#riwayat"><svg class="ikon" aria-hidden="true"><use href="#i-riwayat"></use></svg>Riwayat</a>
+          </div>
+        </div>
+        <div class="korsel" role="region" aria-label="Promo">
+          <ul id="korsel" tabindex="0" aria-label="Daftar promo, geser untuk melihat lainnya">
+            <li><a class="promo promo-spp" href="#kuliah"><div><h2>Bayar SPP bebas biaya admin</h2><p>Pilih beberapa cicilan, bayar sekali jalan.</p><b>Lihat tagihan kuliah</b></div><svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="120" cy="90" r="78" fill="#5C6CE0"/><path d="M44 78l76-34 76 34-76 34z" fill="#1E2A78"/><path d="M78 96v34c24 18 60 18 84 0V96l-42 19z" fill="#FFD166"/><path d="M190 81v42" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="128" r="8" fill="#FF8A5B"/><circle cx="44" cy="134" r="15" fill="#FFD166"/><circle cx="44" cy="134" r="8" fill="#F2B632"/><circle cx="206" cy="40" r="10" fill="#FFD166"/></svg></a></li>
+            <li><a class="promo promo-data" href="#pulsa/paket"><div><h2>Paket data mulai Rp5.000</h2><p>Provider dikenali sendiri dari nomor HP.</p><b>Pilih paket</b></div><svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="120" cy="90" r="78" fill="#FFE29A"/><rect x="82" y="14" width="76" height="146" rx="14" fill="#26314A"/><rect x="89" y="24" width="62" height="126" rx="7" fill="#fff"/><path d="M99 112h10v22H99zM115 96h10v38h-10zM131 78h10v56h-10z" fill="#E4572E"/><rect x="99" y="38" width="42" height="9" rx="4" fill="#C9D3E6"/><path d="M172 60a30 30 0 0 1 0 44M186 48a48 48 0 0 1 0 68" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M68 60a30 30 0 0 0 0 44M54 48a48 48 0 0 0 0 68" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round"/></svg></a></li>
+            <li><a class="promo promo-qr" href="#tagihan"><div><h2>Bayar tagihan pakai QRIS</h2><p>Listrik, air, dan internet dalam satu tempat.</p><b>Bayar tagihan</b></div><svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="120" cy="90" r="78" fill="#2C93D6"/><path d="M76 18h88v138l-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8z" fill="#fff"/><path d="M92 36h22v22H92zM126 36h22v22h-22zM92 70h22v22H92z" fill="none" stroke="#12324B" stroke-width="6"/><path d="M126 70h9v9h-9zM139 83h9v9h-9z" fill="#12324B"/><path d="M92 108h56M92 121h36" stroke="#B9CBDA" stroke-width="6" stroke-linecap="round"/><circle cx="172" cy="136" r="24" fill="#FFD166"/><path d="M161 136l8 8 14-16" stroke="#12324B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+          <div class="korsel-kendali"><button type="button" data-geser="-1" aria-label="Promo sebelumnya"><svg class="ikon" aria-hidden="true"><use href="#i-kiri"></use></svg></button><span id="korsel-titik" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" data-geser="1" aria-label="Promo berikutnya"><svg class="ikon" aria-hidden="true"><use href="#i-kanan"></use></svg></button></div>
+        </div>
+      </div>
+      <div class="panel blok-layanan"><h2>Layanan</h2><ul class="akses" id="akses-cepat"></ul></div>
+      <div class="beranda-bawah">
+        <div class="panel"><div class="judul-baris"><h2>Tagihan tersimpan</h2><a href="#tagihan">Tambah nomor</a></div><ul id="tersimpan" class="daftar-trx"></ul></div>
+        <form id="form-cepat" class="panel" novalidate><h2>Isi pulsa cepat</h2>
+          <div class="isian"><label for="c-hp">Nomor HP</label><input id="c-hp" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="081234567890" aria-describedby="c-hp-pesan"><p id="c-hp-pesan" class="pesan" aria-live="polite">Diawali 08, 10–13 digit.</p></div>
+          <div class="isian"><label for="c-nominal">Nominal</label><select id="c-nominal"></select></div>
+          <button type="submit" class="tombol tombol-utama tombol-besar">Beli pulsa</button>
+        </form>
+      </div>
+      <div id="terakhir"></div>
+    </section>
+
+    <!-- ============ 2. BAYAR TAGIHAN ============ -->
+    <section id="tagihan" aria-labelledby="j-tagihan" hidden>
+      <h1 id="j-tagihan" tabindex="-1">Bayar tagihan</h1>
+      <div class="tab-grup" id="tab-tagihan" role="radiogroup" aria-label="Kategori tagihan"></div>
+      <div class="dua-kolom">
+        <form id="form-tagihan" class="panel" novalidate>
+          <div class="isian">
+            <label for="tagihan-nomor" id="tagihan-label">Nomor pelanggan</label>
+            <input id="tagihan-nomor" autocomplete="off" aria-describedby="tagihan-nomor-pesan" maxlength="20" class="mono">
+            <p id="tagihan-nomor-pesan" class="pesan" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="tombol tombol-utama tombol-besar">Cek Tagihan</button>
+          <div class="contoh"><h2>Nomor contoh</h2><p class="redup">Tekan salah satu untuk langsung mencoba.</p><div id="contoh-tagihan" class="contoh-daftar"></div></div>
+        </form>
+        <div id="hasil-tagihan" class="hasil"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. BIAYA KULIAH ============ -->
+    <section id="kuliah" aria-labelledby="j-kuliah" hidden>
+      <h1 id="j-kuliah" tabindex="-1">Biaya kuliah</h1>
+      <div class="tab-grup" id="tab-kuliah" role="radiogroup" aria-label="Cara mencari tagihan">
+        <label class="tab"><input type="radio" name="mode-kuliah" value="nim" checked><span>Pakai NIM</span></label>
+        <label class="tab"><input type="radio" name="mode-kuliah" value="kode"><span>Pakai kode tagihan</span></label>
+      </div>
+      <div class="dua-kolom kolom-kuliah">
+        <div class="panel">
+          <form id="form-nim" novalidate>
+            <div class="isian">
+            <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+            <input id="nim" autocomplete="off" aria-describedby="nim-pesan" inputmode="numeric" maxlength="16" class="mono">
+            <p id="nim-pesan" class="pesan" aria-live="polite">12 digit angka.</p>
+          </div>
+            <button type="submit" class="tombol tombol-utama tombol-besar">Lihat Tagihan Semester</button>
+            <div class="contoh"><h2>NIM contoh</h2><p class="redup">Tekan salah satu untuk langsung mencoba.</p><div id="contoh-nim" class="contoh-daftar"></div></div>
+          </form>
+          <form id="form-kode" novalidate hidden>
+            <div class="isian">
+            <label for="kode">No. tagihan (kode tagihan)</label>
+            <input id="kode" autocomplete="off" aria-describedby="kode-pesan" inputmode="numeric" maxlength="20" class="mono">
+            <p id="kode-pesan" class="pesan" aria-live="polite">15 digit angka.</p>
+          </div>
+            <button type="submit" class="tombol tombol-utama tombol-besar">Cari Tagihan</button>
+            <div class="contoh"><h2>Kode contoh</h2><p class="redup">Tekan salah satu untuk langsung mencoba.</p><div id="contoh-kode" class="contoh-daftar"></div></div>
+          </form>
+        </div>
+        <div id="hasil-kuliah" class="hasil"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. PULSA & PAKET ============ -->
+    <section id="pulsa" aria-labelledby="j-pulsa" hidden>
+      <h1 id="j-pulsa" tabindex="-1">Pulsa dan paket data</h1>
+      <div class="tab-grup" id="tab-pulsa" role="radiogroup" aria-label="Jenis isi ulang">
+        <label class="tab"><input type="radio" name="mode-pulsa" value="pulsa" checked><span>Pulsa</span></label>
+        <label class="tab"><input type="radio" name="mode-pulsa" value="paket"><span>Paket data</span></label>
+      </div>
+      <form id="form-pulsa" class="dua-kolom kolom-pulsa" novalidate>
+        <div class="panel">
+          <div class="isian">
+            <label for="hp">Nomor HP tujuan</label>
+            <input id="hp" autocomplete="off" aria-describedby="hp-pesan" type="tel" inputmode="tel" maxlength="20" class="mono" placeholder="081234567890">
+            <p id="hp-pesan" class="pesan" aria-live="polite">10–13 digit, diawali 08. Provider akan terpilih sendiri.</p>
+          </div>
+          <fieldset><legend>Provider</legend><div id="provider" class="grid-provider"></div><p id="provider-pesan" class="pesan pesan-salah" role="alert"></p></fieldset>
+          <fieldset><legend>Pilihan isi ulang</legend><div id="produk" class="grid-produk"></div>
+            <div id="nominal-bebas"><div class="isian">
+            <label for="nominal">Atau isi nominal sendiri</label>
+            <input id="nominal" autocomplete="off" aria-describedby="nominal-pesan" inputmode="numeric" maxlength="10">
+            <p id="nominal-pesan" class="pesan" aria-live="polite">Rp5.000 sampai Rp1.000.000, kelipatan Rp1.000.</p>
+          </div></div>
+            <p id="produk-pesan" class="pesan pesan-salah" role="alert"></p></fieldset>
+        </div>
+        <aside class="nota nota-lekat" aria-label="Pratinjau pembelian">
+          <header><h2>Pratinjau</h2></header>
+          <dl id="preview-pulsa"></dl>
+          <button type="submit" class="tombol tombol-utama tombol-besar">Pilih metode pembayaran</button>
+        </aside>
+      </form>
+    </section>
+
+    <!-- ============ 5. RIWAYAT ============ -->
+    <section id="riwayat" aria-labelledby="j-riwayat" hidden>
+      <div class="judul-baris"><h1 id="j-riwayat" tabindex="-1">Riwayat transaksi</h1><button type="button" id="hapus-riwayat" class="tombol tombol-teks-bahaya">Hapus riwayat</button></div>
+      <form id="filter" class="filter" role="search">
+        <div class="isian"><label for="f-cari">Cari</label><input id="f-cari" type="search" placeholder="Nama, nomor, atau ID transaksi"></div>
+        <div class="isian"><label for="f-jenis">Layanan</label><select id="f-jenis"><option value="">Semua layanan</option></select></div>
+        <div class="isian"><label for="f-waktu">Waktu</label><select id="f-waktu"><option value="0">Semua waktu</option><option value="7">7 hari terakhir</option><option value="30">30 hari terakhir</option></select></div>
+      </form>
+      <div id="statistik" class="statistik" hidden>
+        <div><h2>Total pengeluaran</h2><p id="stat-total" class="stat-total"></p><p id="stat-ket" class="redup"></p></div>
+        <div id="kotak-grafik"><canvas id="grafik" role="img"></canvas></div>
+      </div>
+      <div id="isi-riwayat"></div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section id="profil" aria-labelledby="j-profil" hidden>
+      <h1 id="j-profil" tabindex="-1">Profil</h1>
+      <form id="form-profil" class="panel sempit" novalidate>
+        <p>Masuk dengan data apa saja. Ini login simulasi, jadi tidak ada kata sandi dan datanya hanya tersimpan di browser ini.</p>
+        <div class="isian">
+            <label for="p-nama">Nama lengkap</label>
+            <input id="p-nama" autocomplete="off" aria-describedby="p-nama-pesan" >
+            <p id="p-nama-pesan" class="pesan" aria-live="polite">Dipakai untuk menyapa kamu di beranda.</p>
+          </div>
+        <div class="isian">
+            <label for="p-nim">NIM</label>
+            <input id="p-nim" autocomplete="off" aria-describedby="p-nim-pesan" inputmode="numeric" maxlength="16">
+            <p id="p-nim-pesan" class="pesan" aria-live="polite">12 digit angka. Akan terisi otomatis di halaman Kuliah.</p>
+          </div>
+        <div class="isian">
+            <label for="p-email">Email</label>
+            <input id="p-email" autocomplete="off" aria-describedby="p-email-pesan" type="email">
+            <p id="p-email-pesan" class="pesan" aria-live="polite">Contoh: nama@kampus.ac.id</p>
+          </div>
+        <button type="submit" class="tombol tombol-utama tombol-besar">Masuk</button>
+      </form>
+      <div id="kartu-profil" class="panel sempit" hidden></div>
+      <div class="zona-reset sempit"><h2>Mulai dari awal</h2><p>Kembalikan saldo, riwayat, dan status tagihan seperti pertama kali dibuka.</p><button type="button" class="tombol tombol-teks-bahaya" data-aksi="reset">Reset semua data</button></div>
+    </section>
+
+    <!-- ============ BANTUAN ============ -->
+    <section id="bantuan" aria-labelledby="j-bantuan" hidden>
+      <h1 id="j-bantuan" tabindex="-1">Bantuan</h1>
+      <div class="dua-kolom">
+        <div>
+          <h2>Pertanyaan umum</h2><div id="faq"></div>
+          <h2>Cek nomor Virtual Account</h2>
+          <form id="form-va" class="panel" novalidate>
+            <div class="isian">
+            <label for="va">Nomor VA</label>
+            <input id="va" autocomplete="off" aria-describedby="va-pesan" inputmode="numeric" maxlength="24" class="mono">
+            <p id="va-pesan" class="pesan" aria-live="polite">16 digit, diawali kode bank.</p>
+          </div>
+            <button type="submit" class="tombol tombol-utama">Cek nomor VA</button><p id="hasil-va" aria-live="polite"></p>
+          </form>
+        </div>
+        <div><h2>Nomor untuk uji coba</h2><div class="panel"><table id="nomor-uji" class="tabel-uji"><caption class="sr-only">Nomor simulasi yang dikenali aplikasi</caption></table></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DIALOG ============ -->
+  <dialog id="dlg-bayar" class="dlg-lebar" aria-labelledby="dlg-bayar-judul">
+    <div class="dlg">
+      <header><h2 id="dlg-bayar-judul">Pembayaran</h2><button type="button" class="tombol-ikon" data-tutup aria-label="Tutup"><svg class="ikon" aria-hidden="true"><use href="#i-silang"></use></svg></button></header>
+      <div class="isi"></div>
+    </div>
+  </dialog>
+  <dialog id="dlg-struk" class="dlg-struk" aria-labelledby="dlg-struk-judul" data-klik-luar>
+    <div class="dlg">
+      <header><h2 id="dlg-struk-judul">Struk</h2><button type="button" class="tombol-ikon" data-tutup aria-label="Tutup"><svg class="ikon" aria-hidden="true"><use href="#i-silang"></use></svg></button></header>
+      <div class="isi"></div><footer><button type="button" class="tombol" data-struk="cetak"><svg class="ikon" aria-hidden="true"><use href="#i-cetak"></use></svg>Cetak</button><button type="button" class="tombol" data-struk="pdf"><svg class="ikon" aria-hidden="true"><use href="#i-unduh"></use></svg>Unduh PDF</button><button type="button" class="tombol tombol-utama" data-tutup>Selesai</button></footer>
+    </div>
+  </dialog>
+  <dialog id="dlg-saldo" class="" aria-labelledby="dlg-saldo-judul" data-klik-luar>
+    <div class="dlg">
+      <header><h2 id="dlg-saldo-judul">Isi saldo</h2><button type="button" class="tombol-ikon" data-tutup aria-label="Tutup"><svg class="ikon" aria-hidden="true"><use href="#i-silang"></use></svg></button></header>
+      <form id="form-saldo" class="isi" novalidate><div id="saldo-cepat" class="pil-grup"></div><div class="isian">
+            <label for="saldo-nominal">Nominal</label>
+            <input id="saldo-nominal" autocomplete="off" aria-describedby="saldo-nominal-pesan" inputmode="numeric" maxlength="10">
+            <p id="saldo-nominal-pesan" class="pesan" aria-live="polite">Rp10.000 sampai Rp5.000.000, kelipatan Rp1.000.</p>
+          </div><button type="submit" class="tombol tombol-utama tombol-besar">Pilih metode pembayaran</button></form>
+    </div>
+  </dialog>
+  <dialog id="dlg-konfirmasi" class="dlg-kecil" role="alertdialog" aria-labelledby="dlg-konfirmasi-judul">
+    <form method="dialog" class="dlg"><header><h2 id="dlg-konfirmasi-judul"></h2></header><div class="isi"></div>
+      <footer><button value="tidak" class="tombol">Batal</button><button value="ya" class="tombol tombol-utama"></button></footer></form>
+  </dialog>
+  <dialog id="dlg-muat" class="dlg-muat" aria-label="Sedang memproses"><div role="status"><span class="spinner spinner-besar" aria-hidden="true"></span><p></p></div></dialog>
+  <div id="toast" popover="manual"></div>
+  <div id="area-cetak"></div>
+
+  <!-- Pustaka dari CDN. Bila internet mati, salinan di assets/vendor dipakai. -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>window.QRCode || document.write('<script src="assets/vendor/qrcode.min.js"><\/script>')</script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script>window.jspdf || document.write('<script src="assets/vendor/jspdf.umd.min.js"><\/script>')</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
+  <script>window.Chart || document.write('<script src="assets/vendor/chart.umd.js"><\/script>')</script>
+
+  <!-- Skrip aplikasi. Urutan penting: data, utilitas, state, komponen, halaman, router -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/struk.js"></script>
+  <script src="js/bayar.js"></script>
+  <script src="js/views/beranda.js"></script>
+  <script src="js/views/tagihan.js"></script>
+  <script src="js/views/kuliah.js"></script>
+  <script src="js/views/pulsa.js"></script>
+  <script src="js/views/riwayat.js"></script>
+  <script src="js/views/lainnya.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

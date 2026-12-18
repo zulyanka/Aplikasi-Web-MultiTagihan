@@ -1,0 +1,8 @@
+/* cetak.css — Hanya struk yang ikut tercetak saat tombol Cetak ditekan. */
+@page { margin: 10mm; }
+body { display: block; background: #fff; }
+body.mencetak > *:not(#area-cetak) { display: none !important; }
+body.mencetak > #area-cetak { display: block; }
+#area-cetak .struk { width: 80mm; max-width: none; -webkit-mask: none; mask: none; border: 1px dashed #999; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
+/* Bila pengguna menekan Ctrl+P biasa, sembunyikan navigasi */
+body:not(.mencetak) .sisi, body:not(.mencetak) #toast { display: none; }
