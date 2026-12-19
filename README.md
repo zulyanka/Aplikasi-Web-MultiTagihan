@@ -9,8 +9,8 @@ Aplikasi web simulasi pembayaran tagihan multi-layanan, biaya kuliah, pulsa, dan
 | Nama | Zulyan |
 | NIM | 231011403446 |
 | Kelas | TPLE016 |
-| Link demo | wait |
-| Video YouTube | wait|
+| Link demo | https://github.com/zulyanka/Aplikasi-Web-MultiTagihan |
+| Video YouTube | https://youtu.be/f3AbQb_R6No |
 
 > Semua transaksi hanya simulasi. Nama, nomor, VA, dan QR di aplikasi ini fiktif.
 

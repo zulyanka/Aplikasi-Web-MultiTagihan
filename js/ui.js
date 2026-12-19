@@ -99,7 +99,7 @@ const UI = {
   },
 
   terapkanTema() {
-    const t = Store.get().tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang');
+    const t = Store.get().tema || 'terang';
     document.documentElement.dataset.tema = t;
     $('meta[name="theme-color"]').content = t === 'gelap' ? '#1A2029' : '#FFFFFF';
     $$('[data-aksi="tema"]').forEach((b) => {
